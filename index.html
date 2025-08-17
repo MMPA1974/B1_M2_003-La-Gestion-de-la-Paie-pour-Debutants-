@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B1_M2_003 : La Gestion de la Paie (pour Débutants)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A; /* Deep Blue Night */
+            color: #E0E0E0; /* Cream text */
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 420px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 380px;
+            }
+        }
+        .section-card {
+            background-color: #1E293B; /* Darker blue for cards */
+            border: 1px solid #334155; /* Subtle blue border */
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.5), 0 5px 10px -2px rgba(0, 0, 0, 0.3);
+        }
+        .definition-box {
+            background-color: #1E293B;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border-left: 4px solid #00BFFF; /* Deep Sky Blue for accent */
+        }
+        .flow-concept {
+            background-color: #334155; /* Medium dark blue for flow */
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-weight: bold;
+            color: #E0E0E0;
+        }
+        .flow-arrow-icon {
+            color: #FF69B4; /* Hot Pink for vibrant arrow */
+            font-size: 2rem;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Chosen Palette: Custom Vibrant Luxury -->
+    <!-- Colors: Fuchsia (#FF00FF), Rose-Violet (#C71585), Bordeaux (#8B0000), Orange (#FFA500), Yellow (#FFD700), Green (#00FF7F), Blue (#00BFFF) -->
+    <!-- Accent Colors for Charts (more vibrant tints/shades of main palette) -->
+
+    <div class="container mx-auto p-4 md:p-8 max-w-6xl">
+
+        <header class="text-center my-12">
+            <h1 class="text-4xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FF00FF] via-[#00BFFF] to-[#FFA500] mb-4">La Paie Facile pour Tous !</h1>
+            <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">B1_M2_003 : La Gestion de la Paie (pour Débutants)</p>
+            <p class="text-md text-gray-400 mt-4">Conçu par <span class="font-bold text-[#00FF7F]">Mathilde Martine PAISLEY</span></p>
+        </header>
+
+        <section class="my-16 section-card">
+            <h2 class="text-3xl font-bold text-center mb-2 text-[#00FF7F]">Qu'est-ce que la Gestion de la Paie ?</h2>
+            <p class="text-center text-gray-400 mb-12 max-w-2xl mx-auto">La gestion de la paie est le processus clé qui permet à chaque salarié de recevoir son juste salaire. Elle implique de collecter des informations, de calculer les montants et de s'assurer que tout est conforme à la loi. C'est une fonction essentielle pour la bonne marche d'une entreprise et la satisfaction de ses équipes !</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="definition-box">
+                    <h3 class="text-xl font-bold mb-2 text-[#00BFFF]">Votre Salaire, Simple comme Bonjour</h3>
+                    <p class="text-gray-300">En bref, la gestion de la paie est l'ensemble des étapes qui transforment votre travail en une rémunération claire et légale sur votre compte bancaire. Elle assure que les bonnes sommes sont versées aux bonnes personnes, au bon moment.</p>
+                    <p class="text-sm text-gray-500 mt-4">
+                        <b>Exemple :</b> Chez "Les Mini Vénère", la gestion de la paie assure que Laurent, le consultant web, reçoit chaque mois son salaire exact, avec les bonnes déductions et primes. Sans elle, pas de paie ni de cotisations sociales pour sa retraite !
+                    </p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="paieImportanceChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-16 border-gray-700">
+
+        <section class="my-20 section-card">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#FF00FF]">1. Le Calcul des Absences : Quand on ne travaille pas...</h2>
+            <p class="text-center text-gray-400 mb-8 max-w-3xl mx-auto">Lorsqu'un salarié s'absente, cela a un impact direct sur le calcul de sa paie. Il est crucial de savoir comment ces absences sont gérées.</p>
+
+            <h3 class="text-2xl font-bold mb-6 text-[#00FF7F]">Types d'Absences Courantes</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <div class="concept-card bg-[#2A2A2A]">
+                    <span class="text-4xl mb-2 block">🏖️</span>
+                    <p class="text-lg font-bold text-[#FFD700]">Congés Payés</p>
+                    <p class="text-sm text-gray-300">Jours de repos légaux, rémunérés.</p>
+                </div>
+                <div class="concept-card bg-[#2A2A2A]">
+                    <span class="text-4xl mb-2 block">🤒</span>
+                    <p class="text-lg font-bold text-[#FFD700]">Arrêt Maladie</p>
+                    <p class="text-sm text-gray-300">Absence pour raisons de santé, avec ou sans maintien de salaire.</p>
+                </div>
+                <div class="concept-card bg-[#2A2A2A]">
+                    <span class="text-4xl mb-2 block">👶</span>
+                    <p class="text-lg font-bold text-[#FFD700]">Maternité/Paternité</p>
+                    <p class="text-sm text-gray-300">Congés spécifiques liés à la naissance ou l'adoption.</p>
+                </div>
+                <div class="concept-card bg-[#2A2A2A]">
+                    <span class="text-4xl mb-2 block">📆</span>
+                    <p class="text-lg font-bold text-[#FFD700]">RTT</p>
+                    <p class="text-sm text-gray-300">Réduction du Temps de Travail.</p>
+                </div>
+                <div class="concept-card bg-[#2A2A2A]">
+                    <span class="text-4xl mb-2 block">🚫</span>
+                    <p class="text-lg font-bold text-[#FFD700]">Sans Solde</p>
+                    <p class="text-sm text-gray-300">Absence non rémunérée, souvent à la demande du salarié.</p>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-bold mb-6 text-[#00FF7F]">L'Impact sur la Paie</h3>
+            <div class="definition-box border-l-4 border-[#00BFFF]">
+                <p class="text-gray-300 mb-2">Chaque absence (surtout non rémunérée) entraîne une <b>déduction du salaire brut</b>. Le maintien de salaire (total ou partiel) dépend de la nature de l'absence, de l'ancienneté du salarié, et des règles de la convention collective ou de l'entreprise. Les Indemnités Journalières de Sécurité Sociale (IJSS) peuvent compenser une partie de la perte de revenu. Pour en savoir plus sur les IJSS : <a href="https://www.ameli.fr/assure/droits-demarches/maladie-accidents-travail-maladies-professionnelles/arret-travail-maladie/indemnites-journalieres" target="_blank" class="text-[#00BFFF] hover:text-[#ADD8E6] underline">Ameli.fr</a></p>
+                <p class="text-sm text-gray-500 mt-4">
+                    <b>Exemple :</b> Si Cédric, développeur chez "Les Mini Vénère", est en arrêt maladie, son salaire peut être maintenu par Mathilde Martine Paisley selon la convention collective, après une période de carence. Une partie est souvent compensée par la Sécurité Sociale (IJSS).
+                </p>
+            </div>
+        </section>
+
+        <hr class="my-16 border-gray-700">
+
+        <section class="my-20 section-card">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#FF00FF]">2. Les Avantages en Nature : Plus que le Salaire</h2>
+            <p class="text-center text-gray-400 mb-8 max-w-3xl mx-auto">Un avantage en nature, c'est un bien ou un service fourni par l'employeur au salarié, gratuitement ou à un prix inférieur à sa valeur réelle. C'est une forme de rémunération non monétaire.</p>
+
+            <h3 class="text-2xl font-bold mb-6 text-[#00FF7F]">Types Courants d'Avantages en Nature</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <div class="concept-card bg-[#2A2A2A]">
+                    <span class="text-4xl mb-2 block">🏠</span>
+                    <p class="text-lg font-bold text-[#FFD700]">Logement</p>
+                </div>
+                <div class="concept-card bg-[#2A2A2A]">
+                    <span class="text-4xl mb-2 block">🚗</span>
+                    <p class="text-lg font-bold text-[#FFD700]">Véhicule</p>
+                </div>
+                <div class="concept-card bg-[#2A2A2A]">
+                    <span class="text-4xl mb-2 block">🍽️</span>
+                    <p class="text-lg font-bold text-[#FFD700]">Nourriture</p>
+                </div>
+                <div class="concept-card bg-[#2A2A2A]">
+                    <span class="text-4xl mb-2 block">📱</span>
+                    <p class="text-lg font-bold text-[#FFD700]">Outils NTIC</p>
+                    <p class="text-sm text-gray-300">(téléphone, ordinateur...)</p>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-bold mb-6 text-[#00FF7F]">Régimes et Valorisation</h3>
+            <div class="definition-box border-l-4 border-[#00BFFF] mb-8">
+                <p class="text-gray-300 mb-2">Les avantages en nature sont soumis à cotisations sociales et à l'impôt sur le revenu. Leur valeur peut être calculée de deux manières :</p>
+                <ul class="list-disc list-inside text-gray-300 space-y-1 mt-2">
+                    <li><b>Au réel :</b> On estime la valeur exacte de l'avantage pour l'employeur (ex: coût de location du logement, amortissement du véhicule).</li>
+                    <li><b>Au forfait :</b> L'URSSAF fixe un montant forfaitaire par mois ou par an, selon le type d'avantage (plus simple, mais parfois moins précis). Pour les barèmes 2025 des avantages en nature : <a href="https://www.urssaf.fr/portail/home/employeur/calculer-les-cotisations/les-elements-a-prendre-en-compte/les-avantages-en-nature.html" target="_blank" class="text-[#00BFFF] hover:text-[#ADD8E6] underline">URSSAF.fr</a></li>
+                </ul>
+                <p class="text-sm text-gray-500 mt-4">
+                    <b>Exemple :</b> Lyona, consultante chez "Les Mini Vénère", utilise une voiture de fonction. Mathilde Martine Paisley peut choisir de valoriser cet avantage au forfait (plus simple pour la paie) ou au réel (si la voiture est beaucoup utilisée professionnellement). Cette valeur s'ajoute au salaire brut de Lyona.
+                </p>
+            </div>
+            <div class="chart-container">
+                <canvas id="avantageNatureChart"></canvas>
+            </div>
+        </section>
+
+        <hr class="my-16 border-gray-700">
+
+        <section class="my-20 section-card">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#FF00FF]">3. Les Heures Supplémentaires : Quand on travaille plus !</h2>
+            <p class="text-center text-gray-400 mb-8 max-w-3xl mx-auto">Ce sont les heures travaillées au-delà de la durée légale de travail (35 heures par semaine) ou de la durée fixée par votre convention collective. Elles sont rémunérées avec une majoration.</p>
+
+            <h3 class="text-2xl font-bold mb-6 text-[#00FF7F]">Les Majorations Clés</h3>
+            <div class="definition-box border-l-4 border-[#00BFFF] mb-8">
+                <p class="text-gray-300 mb-2">Les heures supplémentaires sont payées avec un "bonus" appelé majoration. Ces taux peuvent être fixés par accord d'entreprise ou convention collective, mais ne peuvent être inférieurs aux taux légaux :</p>
+                <ul class="list-disc list-inside text-gray-300 space-y-1 mt-2">
+                    <li><b>+25%</b> pour les 8 premières heures supplémentaires (de la 36e à la 43e heure).</li>
+                    <li><b>+50%</b> pour les heures au-delà de la 43e heure.</li>
+                </ul>
+                <p class="text-gray-300 mt-2">Pour plus de détails sur la durée légale du travail et les majorations : <a href="https://code.travail.gouv.fr/fiche-question/quelles-sont-les-regles-applicables-en-matiere-d-heures-supplementaires" target="_blank" class="text-[#00BFFF] hover:text-[#ADD8E6] underline">Code du Travail Numérique</a> (Art. L3121-28 et L3121-33 du Code du travail).</p>
+                <p class="text-sm text-gray-500 mt-4">
+                    <b>Exemple :</b> Thierry, consultant DevOps chez "Les Mini Vénère", a travaillé 40 heures la semaine dernière. Les 5 heures au-delà des 35 heures légales lui seront payées avec une majoration de 25%.
+                </p>
+            </div>
+            <div class="chart-container">
+                <canvas id="heuresSupChart"></canvas>
+            </div>
+        </section>
+
+        <hr class="my-16 border-gray-700">
+
+        <section class="my-20 section-card">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#FF00FF]">4. L'Indemnité de Congés Payés : Vos Vacances Rémunérées</h2>
+            <p class="text-center text-gray-400 mb-8 max-w-3xl mx-auto">Quand vous prenez vos congés payés, vous recevez une indemnité. Cette indemnité est calculée selon la méthode la plus avantageuse pour vous.</p>
+
+            <h3 class="text-2xl font-bold mb-6 text-[#00FF7F]">Les Deux Règles de Calcul</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-8">
+                <div class="definition-box border-l-4 border-[#00BFFF]">
+                    <h4 class="font-bold text-xl text-[#00BFFF]">Règle du 1/10ème</h4>
+                    <p class="text-gray-300 mt-2">Votre indemnité est égale à <b>10% du total de votre rémunération brute</b> (salaires, primes, heures sup...) perçue pendant la période de référence (du 1er juin de l'année précédente au 31 mai de l'année en cours).</p>
+                </div>
+                <div class="definition-box border-l-4 border-[#FFD700]">
+                    <h4 class="font-bold text-xl text-[#FFD700]">Règle du Maintien de Salaire</h4>
+                    <p class="text-gray-300 mt-2">Votre indemnité est égale au <b>salaire que vous auriez perçu</b> si vous aviez continué à travailler normalement pendant votre période de congés.</p>
+                </div>
+            </div>
+            <div class="definition-box border-l-4 border-[#00FF7F]">
+                <p class="text-gray-300 font-bold mb-2">C'est toujours la méthode la plus avantageuse pour le salarié qui doit être appliquée ! Pour les articles de loi sur le calcul des congés payés : <a href="https://www.legifrance.gouv.fr/codes/id/LEGIARTI000006900989/" target="_blank" class="text-[#00BFFF] hover:text-[#ADD8E6] underline">Legifrance (Art. L3141-24 et suivants du Code du travail)</a>.</p>
+                <p class="text-sm text-gray-500 mt-4">
+                    <b>Exemple :</b> Muriel, consultante RH chez "Les Mini Vénère", prend deux semaines de congés. Mathilde Martine Paisley calculera son indemnité de congés selon la règle du 1/10e et du maintien, puis appliquera le montant le plus élevé sur son bulletin de paie.
+                </p>
+            </div>
+        </section>
+
+        <hr class="my-16 border-gray-700">
+
+        <section class="my-20 section-card">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#FF00FF]">5. Les Heures Complémentaires : Pour les Temps Partiels</h2>
+            <p class="text-center text-gray-400 mb-8 max-w-3xl mx-auto">Les heures complémentaires concernent spécifiquement les salariés à temps partiel qui travaillent au-delà de leur durée contractuelle, sans atteindre la durée légale de 35 heures.</p>
+
+            <h3 class="text-2xl font-bold mb-6 text-[#00FF7F]">Définition et Majorations</h3>
+            <div class="definition-box border-l-4 border-[#00BFFF] mb-8">
+                <p class="text-gray-300 mb-2">Si votre contrat est de 25 heures par semaine et que vous travaillez 28 heures, les 3 heures supplémentaires sont des heures complémentaires.</p>
+                <ul class="list-disc list-inside text-gray-300 space-y-1 mt-2">
+                    <li>Elles ne peuvent dépasser 1/10e de la durée de travail prévue au contrat, sauf si un accord collectif prévoit jusqu'à 1/3.</li>
+                    <li>Elles sont majorées de <b>10%</b> (pour les heures dans la limite du 1/10e de la durée contractuelle) ou de <b>25%</b> au-delà (si un accord d'entreprise le permet).</li>
+                    <li>Attention : Si un salarié à temps partiel effectue des heures au-delà de 35 heures, ce sont alors des heures supplémentaires "classiques" avec les majorations correspondantes.</li>
+                </ul>
+                <p class="text-gray-300 mt-2">Pour les détails sur les heures complémentaires : <a href="https://code.travail.gouv.fr/fiche-question/quelles-sont-les-regles-applicables-en-matiere-d-heures-complementaires" target="_blank" class="text-[#00BFFF] hover:text-[#ADD8E6] underline">Code du Travail Numérique</a> (Art. L3123-28 et L3123-29 du Code du travail).</p>
+                <p class="text-sm text-gray-500 mt-4">
+                    <b>Exemple :</b> Leny-Jad, consultante RH à temps partiel chez "Les Mini Vénère" (28h/semaine), a exceptionnellement travaillé 30h. Les 2 heures supplémentaires lui seront payées avec une majoration de 10% en tant qu'heures complémentaires.
+                </p>
+            </div>
+        </section>
+
+        <hr class="my-16 border-gray-700">
+
+        <section class="my-20 section-card">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#FF00FF]">6. Les Différents "Salaires Net" : Attention aux Nuances !</h2>
+            <p class="text-center text-gray-400 mb-8 max-w-3xl mx-auto">Sur votre bulletin de paie, plusieurs "salaires net" peuvent apparaître. Il est important de bien les distinguer pour comprendre ce que vous gagnez réellement et ce qui sert de base au calcul de votre impôt.</p>
+
+            <h3 class="text-2xl font-bold mb-6 text-[#00FF7F]">Du Brut au Compte Bancaire</h3>
+            <div class="flex flex-col items-center justify-center space-y-4 mb-12">
+                <div class="flow-concept bg-[#00BFFF] w-full max-w-xl">SALAIRE BRUT</div>
+                <div class="flow-arrow-icon">↓</div>
+                <div class="flow-concept w-full max-w-xl">➖ Cotisations Sociales Salariales</div>
+                <div class="flow-arrow-icon">↓</div>
+                <div class="flow-concept bg-[#FFD700] w-full max-w-xl"> = SALAIRE NET</div>
+                <div class="flow-arrow-icon">↓</div>
+                <div class="flow-concept w-full max-w-xl">+/- Autres éléments (titres-resto, avantages en nature...)</div>
+                <div class="flow-arrow-icon">↓</div>
+                <div class="flow-concept bg-[#FFA500] w-full max-w-xl"> = SALAIRE NET AVANT IMPÔT</div>
+                <div class="flow-arrow-icon">↓</div>
+                <div class="flow-concept w-full max-w-xl">➖ Prélèvement à la Source (PAS)</div>
+                <div class="flow-arrow-icon">↓</div>
+                <div class="flow-concept bg-[#00FF7F] w-full max-w-xl"> = SALAIRE NET À PAYER (Ce que vous recevez !)</div>
+                <div class="flow-arrow-icon">↓</div>
+                <div class="flow-concept bg-[#FF00FF] w-full max-w-xl"> = NET SOCIAL</div>
+            </div>
+
+            <h3 class="text-2xl font-bold mb-6 text-[#00FF7F]">Le Salaire Net Imposable et le Net Social</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="definition-box border-l-4 border-[#FFD700]">
+                    <h4 class="text-xl font-bold mb-2 text-[#FFD700]">Le Salaire Net Imposable</h4>
+                    <p class="text-gray-300 mb-2">Le <b>salaire net imposable</b> est le montant utilisé par l'administration fiscale pour calculer votre impôt sur le revenu. Ce n'est pas ce que vous percevez, mais une base de calcul.</p>
+                    <p class="text-gray-300 mt-2">Il est calculé ainsi :</p>
+                    <p class="text-gray-300 mt-2 font-bold">Salaire Net Avant Impôt + CSG/CRDS non déductible + part patronale mutuelle = Salaire Net Imposable</p>
+                    <p class="text-sm text-gray-500 mt-4">
+                        <b>Exemple :</b> Alain, consultant RH chez "Les Mini Vénère", voit son salaire net à payer crédité sur son compte, mais c'est son salaire net imposable qui est déclaré aux impôts et sert à calculer le montant total de son impôt annuel.
+                    </p>
+                </div>
+                <div class="definition-box border-l-4 border-[#FF00FF]">
+                    <h4 class="text-xl font-bold mb-2 text-[#FF00FF]">Le Net Social (Nouveauté ! Données 2025)</h4>
+                    <p class="text-gray-300 mb-2">Le <b>net social</b> est le montant des ressources qui doit être pris en compte pour le calcul de certaines prestations sociales (comme le RSA ou la Prime d'activité). Il figure sur le bulletin de paie depuis le 1er juillet 2023 et devient une donnée clé en 2025. Il correspond aux revenus après déduction de l'ensemble des prélèvements sociaux obligatoires et des revenus non soumis à cotisations sociales. L'objectif est de simplifier les démarches des usagers pour demander des aides sociales.</p>
+                    <p class="text-gray-300 mt-2 font-bold">Différence entre Net Social et Net à Payer :</p>
+                    <ul class="list-disc list-inside text-gray-300 space-y-1 mt-1">
+                        <li>Le <b>Net à Payer</b> est le montant exact qui arrive sur votre compte bancaire, après déduction de toutes les cotisations salariales et du prélèvement à la source de l'impôt sur le revenu. C'est votre "argent de poche" mensuel.</li>
+                        <li>Le <b>Net Social</b> est un montant de référence standardisé pour l'accès aux prestations sociales. Il est calculé en partant du Net à Payer et en y ajoutant certains montants (comme les remboursements de frais professionnels ou les avantages en nature) qui ne sont pas soumis à cotisations, mais qui sont considérés comme des revenus pour le calcul des aides sociales. Il vise à harmoniser la base de calcul pour les différentes aides.</li>
+                    </ul>
+                    <p class="text-gray-300 mt-2">Pour plus d'informations sur le Net Social : <a href="https://www.urssaf.fr/portail/home/employeur/declarer-et-payer/le-net-social-sur-le-bulletin-de.html" target="_blank" class="text-[#00BFFF] hover:text-[#ADD8E6] underline">URSSAF.fr - Le net social</a> et <a href="https://boss.gouv.fr/blf/pages/version/net-social.html" target="_blank" class="text-[#00BFFF] hover:text-[#ADD8E6] underline">Boss.gouv.fr - Net Social</a>.</p>
+                    <p class="text-sm text-gray-500 mt-4">
+                        <b>Exemple :</b> Eloïse, consultante marketing digital chez "Les Mini Vénère", reçoit son <b>net à payer</b> sur son compte. Cependant, pour sa demande de Prime d'activité, elle utilisera le montant de son <b>net social</b>, qui inclut en plus de son net à payer, le remboursement de certains frais professionnels, pour que ses droits soient calculés de manière juste et rapide.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center mt-16 py-8 border-t border-gray-700">
+            <p class="text-gray-500">Infographie réalisée par Mathilde Martine PAISLEY. Données de visualisation à titre illustratif.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const FONT_COLOR = '#E0E0E0'; // Matches body text color
+            const GRID_COLOR = '#334155'; // Slightly darker grid lines, adapted to new blue night background
+
+            const wrapLabel = (label) => {
+                const maxLength = 16;
+                if (label.length <= maxLength) {
+                    return label;
+                }
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + word).length > maxLength) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                });
+                lines.push(currentLine.trim());
+                return lines;
+            };
+            
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+
+            const defaultPlugins = {
+                legend: {
+                    labels: {
+                        color: FONT_COLOR,
+                        font: {
+                            size: 14
+                        }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                }
+            };
+
+            // Chart for "Qu'est-ce que la Gestion de la Paie ?"
+            const paieImportanceCtx = document.getElementById('paieImportanceChart').getContext('2d');
+            new Chart(paieImportanceCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Calcul du Salaire', 'Conformité Légale', 'Relation Salarié'],
+                    datasets: [{
+                        data: [45, 35, 20],
+                        backgroundColor: [
+                            'rgba(255, 215, 0, 0.8)',   // Gold (Yellow) - Lighter for better contrast on dark text
+                            'rgba(0, 255, 127, 0.8)',   // Spring Green (Green)
+                            'rgba(0, 191, 255, 0.8)'    // Deep Sky Blue (Blue)
+                        ],
+                        borderColor: [
+                            '#FFD700',
+                            '#00FF7F',
+                            '#00BFFF'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        ...defaultPlugins,
+                        legend: {
+                           position: 'bottom'
+                        }
+                    }
+                }
+            });
+
+            // Chart for "Avantages en Nature"
+            const avantageNatureCtx = document.getElementById('avantageNatureChart').getContext('2d');
+            new Chart(avantageNatureCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Véhicule', 'Logement', 'Nourriture', 'Outils NTIC'].map(wrapLabel),
+                    datasets: [{
+                        label: 'Fréquence des Avantages en Nature (Exemple)',
+                        data: [40, 20, 25, 15],
+                        backgroundColor: [
+                            'rgba(255, 165, 0, 0.7)',   // Orange
+                            'rgba(255, 0, 255, 0.7)',   // Fuchsia (new)
+                            'rgba(199, 21, 133, 0.7)',  // MediumVioletRed (Rose-Violet/Bordeaux, new)
+                            'rgba(0, 255, 127, 0.7)'    // Spring Green (Green)
+                        ],
+                        borderColor: [
+                            '#FFA500',
+                            '#FF00FF',
+                            '#C71585',
+                            '#00FF7F'
+                        ],
+                        borderWidth: 1,
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: {
+                                color: GRID_COLOR
+                            },
+                            ticks: {
+                                color: FONT_COLOR
+                            }
+                        },
+                        y: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: FONT_COLOR
+                            }
+                        }
+                    },
+                    plugins: {
+                        ...defaultPlugins,
+                        legend: {
+                           display: false
+                        }
+                    }
+                }
+            });
+
+            // Chart for "Heures Supplémentaires"
+            const heuresSupCtx = document.getElementById('heuresSupChart').getContext('2d');
+            new Chart(heuresSupCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['Majoration 25%', 'Majoration 50%'].map(wrapLabel),
+                    datasets: [{
+                        data: [80, 20], // Assuming most common are first 8 hours
+                        backgroundColor: [
+                            'rgba(255, 165, 0, 0.8)',   // Orange
+                            'rgba(139, 0, 0, 0.8)'      // Dark Red (Bordeaux, new)
+                        ],
+                        borderColor: [
+                            '#FFA500',
+                            '#8B0000'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        ...defaultPlugins,
+                        legend: {
+                           position: 'bottom'
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
